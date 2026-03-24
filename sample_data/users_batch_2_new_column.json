@@ -1,0 +1,24 @@
+[
+  {
+    "id": 3,
+    "name": "carol",
+    "active": true,
+    "score": 88.0,
+    "email": "carol@example.com",
+    "meta": {
+      "country": "de",
+      "age": 35
+    }
+  },
+  {
+    "id": 4,
+    "name": "dave",
+    "active": true,
+    "score": 91.75,
+    "email": "dave@example.com",
+    "meta": {
+      "country": "es",
+      "age": 32
+    }
+  }
+]

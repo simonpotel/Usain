@@ -1,1 +1,4 @@
 build/*
+volume/*
+*.bin
+.cache/

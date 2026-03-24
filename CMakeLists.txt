@@ -20,7 +20,14 @@ FetchContent_MakeAvailable(nlohmann_json)
 add_executable(Usain
     main.cpp
     src/greeting.cpp
-    src/Columns.cpp
+    src/Arch/Columns.cpp
+    src/Arch/Database.cpp
+    src/Arch/Rows.cpp
+    src/Data/Procedures/Gen.cpp
+    src/Data/Types.cpp
+    src/System/Ingestion.cpp
+    src/System/Volume.cpp
+    src/Utils/Binary.cpp
 )
 
 target_include_directories(Usain PRIVATE includes)
@@ -37,11 +44,24 @@ if(BUILD_TESTING)
 
     add_executable(ColumnsTests
         tests/Columns.cpp
-        src/Columns.cpp
+        src/Arch/Columns.cpp
     )
     target_include_directories(ColumnsTests PRIVATE includes)
     target_link_libraries(ColumnsTests PRIVATE GTest::gtest_main nlohmann_json::nlohmann_json)
 
     include(GoogleTest)
     gtest_discover_tests(ColumnsTests)
+
+    add_executable(DatabaseTests
+        tests/Database.cpp
+        src/Arch/Database.cpp
+        src/Arch/Rows.cpp
+        src/Data/Types.cpp
+        src/System/Ingestion.cpp
+        src/System/Volume.cpp
+        src/Utils/Binary.cpp
+    )
+    target_include_directories(DatabaseTests PRIVATE includes)
+    target_link_libraries(DatabaseTests PRIVATE GTest::gtest_main nlohmann_json::nlohmann_json)
+    gtest_discover_tests(DatabaseTests)
 endif()

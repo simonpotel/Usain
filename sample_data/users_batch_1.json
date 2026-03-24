@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "alice",
+    "active": true,
+    "score": 98.5,
+    "meta": {
+      "country": "fr",
+      "age": 30
+    }
+  },
+  {
+    "id": 2,
+    "name": "bob",
+    "active": false,
+    "score": 76.25,
+    "meta": {
+      "country": "us",
+      "age": 28
+    }
+  }
+]

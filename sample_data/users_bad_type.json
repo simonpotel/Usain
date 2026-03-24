@@ -1,0 +1,12 @@
+[
+  {
+    "id": "wrong_type",
+    "name": "eve",
+    "active": true,
+    "score": 70.0,
+    "meta": {
+      "country": "it",
+      "age": 29
+    }
+  }
+]

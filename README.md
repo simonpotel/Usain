@@ -18,27 +18,98 @@ cmake --build build
 ./build/Usain
 ```
 
-# Documentation
+## Commands
 
----
+```bash
+# ingest rows from json into a local volume
+./build/Usain ingest ./volume ./data.json
 
-## Columns
+# dump all stored rows and columns
+./build/Usain dump ./volume
+```
 
-This project can read JSON and deduce columns, including nested subcolumns.
+## Quick test commands
 
-Rules:
-- object keys become columns: `user.id`
-- nested objects use dot notation: `user.profile.name`
-- arrays add `[]`: `events[]`
-- nested values in arrays keep path: `events[].type`
+```bash
+# 1) start from a clean local volume
+rm -rf ./volume
+
+# 2) ingest first batch
+./build/Usain ingest ./volume ./sample_data/users_batch_1.json
+
+# 3) ingest second batch (adds new column: email)
+./build/Usain ingest ./volume ./sample_data/users_batch_2_new_column.json
+
+# 4) dump full database content
+./build/Usain dump ./volume
+
+# 5) test type mismatch (should fail because id becomes string)
+./build/Usain ingest ./volume ./sample_data/users_bad_type.json
+```
+
+# Ingestion
+
+Ingestion code is in `src/System/Ingestion.cpp`
+Header is `includes/System/Ingestion.hpp`
+
+Rules simple:
+- Input must be json array of rows
+- Rows ingest one by one
+- If new column comes, we add it in schema
+- If same column but different type, we throw error
 
 Limits:
-- max file size: 8 MB
-- max json depth: 64
-- max key length: 256
-- max path length: 2048
-- max visited nodes: 1,000,000
+- Max file size: 8 MB
+- Max json depth: 64
+- Max key length: 256
+- Max path length: 2048
+- Max visited nodes: 1,000,000
 
-If we reach limits or rules not respected, the code throws `std::runtime_error`.
-You can test using `./ColumnsTest` on Linux after generation.
-Edit limits of ingestion/parsing here : `includes/Ingestion.hpp` 
+# Binary
+
+Binary helpers are in:
+- `includes/Utils/Binary.hpp`
+- `src/Utils/Binary.cpp`
+
+We store payload with binary msgpack.
+We store records size + payload.
+
+# Volume
+
+Volume paths/helpers are in:
+- `includes/System/Volume.hpp`
+- `src/System/Volume.cpp`
+
+Volume files:
+- `schema.bin`
+- `rows.bin`
+
+# Types handled
+
+Types are in:
+- `includes/Data/Types.hpp`
+- `src/Data/Types.cpp`
+
+Basic types handled:
+- `null`
+- `bool`
+- `int64`
+- `double`
+- `string`
+
+If complex json value, we save as string json dump.
+
+# Database
+
+Database logic and dump:
+- `includes/Arch/Database.hpp`
+- `src/Arch/Database.cpp`
+
+Columns and rows arch:
+- `includes/Arch/Columns.hpp`
+- `src/Arch/Columns.cpp`
+- `includes/Arch/Rows.hpp`
+- `src/Arch/Rows.cpp`
+
+## Tests:
+- `ctest --test-dir build --output-on-failure`

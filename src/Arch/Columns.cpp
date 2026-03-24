@@ -1,4 +1,5 @@
-#include "Columns.hpp"
+#include "Arch/Columns.hpp"
+
 #include <cstdint>
 #include <fstream>
 #include <stdexcept>
@@ -36,7 +37,7 @@ void collect_columns(const nlohmann::json& root, ColumnSet& out, const Ingestion
         const std::string& prefix = current.prefix; // current prefix being processed
         const std::size_t depth = current.depth; // current depth being processed
 
-        ++visited_nodes; 
+        ++visited_nodes;
         // limits
         if (visited_nodes > limits.max_nodes) {
             throw std::runtime_error("Error: Too many JSON nodes");
