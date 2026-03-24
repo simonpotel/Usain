@@ -1,6 +1,6 @@
 #include <iostream>
 
-#include "greeting.hpp"
+#include "Greeting.hpp"
 
 int main() {
     std::cout << greeting() << '\n';
