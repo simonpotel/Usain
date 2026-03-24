@@ -41,4 +41,4 @@ Limits:
 
 If we reach limits or rules not respected, the code throws `std::runtime_error`.
 You can test using `./ColumnsTest` on Linux after generation.
-Edit limits of parsing here : `includes/Columns.hpp` 
+Edit limits of ingestion/parsing here : `includes/Ingestion.hpp` 
