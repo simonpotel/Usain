@@ -1,7 +1,9 @@
 #include <filesystem>
 #include <fstream>
+
 #include <gtest/gtest.h>
-#include "Columns.hpp"
+
+#include "Arch/Columns.hpp"
 
 TEST(Columns, DeducesNestedObjectAndArrayColumns) {
     const nlohmann::json input = {
@@ -25,26 +27,16 @@ TEST(Columns, DeducesNestedObjectAndArrayColumns) {
 }
 
 TEST(Columns, DeducesColumnsFromJsonFile) {
-    const std::filesystem::path temp_file = std::filesystem::temp_directory_path() / "usain_columns_test.json";
-    {
-        std::ofstream out(temp_file);
-        out << R"({
-            "user": {
-                "id": 1,
-                "tags": ["a", "b"]
-            }
-        })";
-    }
+    const auto project_root = std::filesystem::path(__FILE__).parent_path().parent_path();
+    const auto sample_file = project_root / "sample_data" / "users_batch_1.json";
 
-    const ColumnSet columns = get_columns(temp_file);
+    const ColumnSet columns = get_columns(sample_file);
 
-    EXPECT_TRUE(columns.contains("user"));
-    EXPECT_TRUE(columns.contains("user.id"));
-    EXPECT_TRUE(columns.contains("user.tags"));
-    EXPECT_TRUE(columns.contains("user.tags[]"));
-
-    std::error_code ec;
-    std::filesystem::remove(temp_file, ec);
+    EXPECT_TRUE(columns.contains("[]"));
+    EXPECT_TRUE(columns.contains("[].id"));
+    EXPECT_TRUE(columns.contains("[].name"));
+    EXPECT_TRUE(columns.contains("[].meta"));
+    EXPECT_TRUE(columns.contains("[].meta.country"));
 }
 
 TEST(Columns, ThrowsErrorMessageForInvalidJson) {
