@@ -64,4 +64,17 @@ if(BUILD_TESTING)
     target_include_directories(DatabaseTests PRIVATE includes)
     target_link_libraries(DatabaseTests PRIVATE GTest::gtest_main nlohmann_json::nlohmann_json)
     gtest_discover_tests(DatabaseTests)
+
+    add_executable(BenchmarksTests
+        tests/Benchmarks.cpp
+        src/Arch/Database.cpp
+        src/Arch/Rows.cpp
+        src/Data/Procedures/Gen.cpp
+        src/Data/Types.cpp
+        src/System/Volume.cpp
+        src/Utils/Binary.cpp
+    )
+    target_include_directories(BenchmarksTests PRIVATE includes)
+    target_link_libraries(BenchmarksTests PRIVATE GTest::gtest_main nlohmann_json::nlohmann_json)
+    gtest_discover_tests(BenchmarksTests)
 endif()

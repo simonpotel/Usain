@@ -18,6 +18,41 @@ cmake --build build
 ./build/Usain
 ```
 
+
+## Tests:
+- `ctest --test-dir build --output-on-failure`
+
+## Benchmarks
+
+How to generate benchmark tables:
+
+```bash
+# 1) build project
+cmake -S . -B build
+cmake --build build
+
+# 2) run benchmark test (prints markdown tables)
+USAIN_RUN_BENCHMARKS=1 ./build/BenchmarksTests --gtest_filter=Benchmarks.IngestionAndDumpTables
+```
+
+Latest benchmark values:
+
+### Ingestion benchmark table
+| lines_ingested | time_write_ms | elapsed_ms | size_bytes | size_mo |
+|---:|---:|---:|---:|---:|
+| 100000 | 118 | 118 | 4300000 | 4.1008 |
+| 500000 | 312 | 312 | 21500000 | 20.504 |
+| 1000000 | 622 | 622 | 43000000 | 41.008 |
+| 10000000 | 6304 | 6304 | 430000000 | 410.08 |
+
+### Dump benchmark table
+| lines_loaded | dump_elapsed_ms |
+|---:|---:|
+| 50000 | 328 |
+| 100000 | 644 |
+| 500000 | 3196 |
+| 1000000 | 6498 |
+
 ## Commands
 
 ```bash
@@ -26,6 +61,9 @@ cmake --build build
 
 # dump all stored rows and columns
 ./build/Usain dump ./volume
+
+# generate synthetic rows and print size/speed report
+./build/Usain gen ./volume 1000000
 ```
 
 ## Quick test commands
@@ -110,6 +148,3 @@ Columns and rows arch:
 - `src/Arch/Columns.cpp`
 - `includes/Arch/Rows.hpp`
 - `src/Arch/Rows.cpp`
-
-## Tests:
-- `ctest --test-dir build --output-on-failure`
