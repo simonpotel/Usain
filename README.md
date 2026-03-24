@@ -85,7 +85,9 @@ rm -rf ./volume
 ./build/Usain ingest ./volume ./sample_data/users_bad_type.json
 ```
 
-# Ingestion
+# Documentation
+
+## Ingestion
 
 Ingestion code is in `src/System/Ingestion.cpp`
 Header is `includes/System/Ingestion.hpp`
@@ -103,7 +105,7 @@ Limits:
 - Max path length: 2048
 - Max visited nodes: 1,000,000
 
-# Binary
+## Binary
 
 Binary helpers are in:
 - `includes/Utils/Binary.hpp`
@@ -112,7 +114,7 @@ Binary helpers are in:
 We store payload with binary msgpack.
 We store records size + payload.
 
-# Volume
+## Volume
 
 Volume paths/helpers are in:
 - `includes/System/Volume.hpp`
@@ -122,7 +124,7 @@ Volume files:
 - `schema.bin`
 - `rows.bin`
 
-# Types handled
+## Types handled
 
 Types are in:
 - `includes/Data/Types.hpp`
@@ -137,7 +139,7 @@ Basic types handled:
 
 If complex json value, we save as string json dump.
 
-# Database
+## Database
 
 Database logic and dump:
 - `includes/Arch/Database.hpp`
