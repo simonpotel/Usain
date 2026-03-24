@@ -59,6 +59,7 @@ int main(int argc, char** argv) {
             std::cout << "rows_written=" << report.rows_written << '\n';
             std::cout << "record_size_bytes=" << report.record_size_bytes << '\n';
             std::cout << "expected_total_bytes=" << report.expected_total_bytes << '\n';
+            std::cout << "expected_total_mo=" << report.expected_total_mo << '\n';
             std::cout << "bytes_on_disk=" << report.bytes_on_disk << '\n';
             std::cout << "elapsed_ms=" << report.elapsed_ms << '\n';
             std::cout << "rows_per_sec=" << report.rows_per_sec << '\n';

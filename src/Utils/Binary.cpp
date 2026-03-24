@@ -18,13 +18,37 @@ void append_binary_records(
     }
 
     // we store each record as [u32 size][payload].
+    // to stay fast, we pack many records in one contiguous chunk before writing.
+    constexpr std::size_t kFlushThresholdBytes = 4U * 1024U * 1024U;
+
+    std::vector<std::uint8_t> chunk;
+    chunk.reserve(kFlushThresholdBytes);
+
     for (const auto& record : records) {
         if (record.size() > std::numeric_limits<std::uint32_t>::max()) {
             throw std::runtime_error("Error: Binary record is too large");
         }
         const auto size = static_cast<std::uint32_t>(record.size());
-        out.write(reinterpret_cast<const char*>(&size), sizeof(size));
-        out.write(reinterpret_cast<const char*>(record.data()), static_cast<std::streamsize>(record.size()));
+
+        const std::size_t required = sizeof(size) + record.size();
+        if (chunk.size() + required > kFlushThresholdBytes && !chunk.empty()) {
+            out.write(reinterpret_cast<const char*>(chunk.data()), static_cast<std::streamsize>(chunk.size()));
+            if (!out.good()) {
+                throw std::runtime_error("Error: Failed while appending binary records");
+            }
+            chunk.clear();
+        }
+
+        const auto* size_ptr = reinterpret_cast<const std::uint8_t*>(&size);
+        chunk.insert(chunk.end(), size_ptr, size_ptr + sizeof(size));
+        chunk.insert(chunk.end(), record.begin(), record.end());
+    }
+
+    if (!chunk.empty()) {
+        out.write(reinterpret_cast<const char*>(chunk.data()), static_cast<std::streamsize>(chunk.size()));
+        if (!out.good()) {
+            throw std::runtime_error("Error: Failed while appending binary records");
+        }
     }
 }
 
