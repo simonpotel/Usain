@@ -19,7 +19,6 @@ FetchContent_MakeAvailable(nlohmann_json)
 
 add_executable(Usain
     main.cpp
-    src/greeting.cpp
     src/Arch/Columns.cpp
     src/Arch/Database.cpp
     src/Arch/Rows.cpp
